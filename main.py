@@ -46,6 +46,10 @@ def validate(entry: str) -> str:
     # Distinct pillow voice: the dent only the pillow can testify to.
     if "parked your head in my dent" not in entry:
         raise ValueError("entry must keep the dent detail")
+    # The alibi only works in order: release, return, then 8:30.
+    positions = [entry.index(detail) for detail in ("7:00", "7:01", "8:30")]
+    if positions != sorted(positions):
+        raise ValueError("entry timeline must run 7:00, 7:01, 8:30")
     # Closing reversal: the owner is the repeat offender.
     if not entry.endswith("arrest the repeat offender."):
         raise ValueError("entry must end on the arrest reversal")
